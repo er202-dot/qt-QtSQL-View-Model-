@@ -13,6 +13,8 @@ public:
         static IDDatabase instance;
         return instance;
     }
+    QString userLogin(QString userName,QString password);
+
 private:
     explicit IDDatabase(QObject *parent = nullptr);
     IDDatabase(IDDatabase const &)= delete;

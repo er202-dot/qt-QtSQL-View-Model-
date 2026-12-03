@@ -30,8 +30,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         department.h department.cpp department.ui
         patianview.h patianview.cpp patianview.ui
         patieneditview.h patieneditview.cpp patieneditview.ui
-        icon/login.png
-        icon/logout.png
+
+
         iddatabase.h iddatabase.cpp
     )
 # Define target properties for Android with Qt 6 as:

@@ -16,7 +16,10 @@ LoginView::~LoginView()
 
 void LoginView::on_btSignIn_clicked()
 {
-    IDDatabase::getInstance();
+    QString status=IDDatabase::getInstance().userLogin(ui->inputUserName->text(),
+                                                         ui->inputUserPassword->text());
+
+    if(status=="loginok")
     emit loginSuccess();
 }
 
