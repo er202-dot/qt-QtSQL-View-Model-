@@ -7,6 +7,8 @@ MasterView::MasterView(QWidget *parent)
     , ui(new Ui::MasterView)
 {
     ui->setupUi(this);
+
+
     goLoginView();
 }
 
@@ -88,6 +90,29 @@ void MasterView::pushWidgetToStackView(QWidget *widget)
 }
 
 void MasterView::on_btback_clicked()
+{
+    goPreviousView();
+}
+
+
+void MasterView::on_stackedWidget_currentChanged(int arg1)
+{
+    int count = ui->stackedWidget->count();
+    if(count >1)
+        ui->btback->setEnabled(true);
+    else
+        ui->btback->setEnabled(false);
+
+    QString title = ui->stackedWidget->currentWidget()->windowTitle();
+    if (title =="欢迎"){
+        ui->btloginout->setEnabled(true);
+        ui->btback->setEnabled(false);
+    }else
+        ui->btloginout->setEnabled(false);
+}
+
+
+void MasterView::on_btloginout_clicked()
 {
     goPreviousView();
 }

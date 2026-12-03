@@ -57,9 +57,12 @@
       </spacer>
      </item>
      <item>
-      <widget class="QPushButton" name="btout">
+      <widget class="QPushButton" name="btloginout">
        <property name="text">
-        <string>注销</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset theme="QIcon::ThemeIcon::SystemLogOut"/>
        </property>
       </widget>
      </item>
