@@ -1,5 +1,6 @@
 #include "loginview.h"
 #include "ui_loginview.h"
+#include "iddatabase.h"
 
 LoginView::LoginView(QWidget *parent)
     : QWidget(parent)
@@ -15,6 +16,7 @@ LoginView::~LoginView()
 
 void LoginView::on_btSignIn_clicked()
 {
+    IDDatabase::getInstance();
     emit loginSuccess();
 }
 

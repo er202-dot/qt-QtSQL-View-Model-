@@ -1,6 +1,7 @@
 #include "masterview.h"
 #include "./ui_masterview.h"
 #include <QDebug>
+#include "iddatabase.h"
 
 MasterView::MasterView(QWidget *parent)
     : QWidget(parent)
@@ -10,6 +11,7 @@ MasterView::MasterView(QWidget *parent)
 
 
     goLoginView();
+    IDDatabase::getInstance();
 }
 
 MasterView::~MasterView()
