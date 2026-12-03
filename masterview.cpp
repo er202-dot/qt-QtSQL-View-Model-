@@ -31,6 +31,9 @@ void MasterView::goWelcomView()
     welcomeView = new WelcomeView(this);
     pushWidgetToStackView(welcomeView);
 
+    connect(welcomeView,SIGNAL(goDoctorView()),this,SLOT(goDoctorView()));
+    connect(welcomeView,SIGNAL(goDepartmentView()),this,SLOT(goDepartmentView()));
+    connect(welcomeView,SIGNAL(goPaitentView()),this,SLOT(goPaitentView()));
 }
 
 void MasterView::goDoctorView()
@@ -59,6 +62,8 @@ void MasterView::goPaitentView()
     qDebug()<< "goPaitentView";
     patianView = new PatianView(this);
     pushWidgetToStackView(patianView);
+
+    connect(patianView,SIGNAL(goPatientEditView()),this,SLOT(goPatientEditView()));
 }
 
 void MasterView::goPreviousView()
@@ -84,6 +89,6 @@ void MasterView::pushWidgetToStackView(QWidget *widget)
 
 void MasterView::on_btback_clicked()
 {
-    goPaitentView();
+    goPreviousView();
 }
 

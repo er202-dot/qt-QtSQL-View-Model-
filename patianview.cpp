@@ -12,3 +12,9 @@ PatianView::~PatianView()
 {
     delete ui;
 }
+//患者添加按钮
+void PatianView::on_pushButton_2_clicked()
+{
+    emit goPatientEditView();
+}
+

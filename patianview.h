@@ -15,6 +15,11 @@ public:
     explicit PatianView(QWidget *parent = nullptr);
     ~PatianView();
 
+private slots:
+    void on_pushButton_2_clicked();
+
+signals:
+    void goPatientEditView();
 private:
     Ui::PatianView *ui;
 };
