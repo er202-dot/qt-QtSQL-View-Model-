@@ -27,6 +27,30 @@ bool IDDatabase::initPatientModel()
     return true;
 }
 
+bool IDDatabase::searchPatient(QString filter)
+{
+    patientTabModel->setFilter(filter);
+    return patientTabModel->select();
+}
+
+bool IDDatabase::deleteCurrentPatient()
+{
+    QModelIndex curIndex =thePatientSelection->currentIndex();//获取当前选择单元格的模型索引
+    patientTabModel->removeRow(curIndex.row());
+    patientTabModel->submitAll();
+    patientTabModel->select();
+}
+
+bool IDDatabase::submitPatientEdit()
+{
+    return patientTabModel->submitAll();
+}
+
+void IDDatabase::revertPatientEdit()
+{
+    return patientTabModel->revertAll();
+}
+
 QString IDDatabase::userLogin(QString userName, QString password)
 {
     // return "loginok";

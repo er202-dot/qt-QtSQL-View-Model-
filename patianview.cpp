@@ -30,3 +30,17 @@ void PatianView::on_pushButton_2_clicked()
     emit goPatientEditView();
 }
 
+
+void PatianView::on_pushButton_clicked()//查询按钮
+{ //txtSearch
+    QString filter = QString("name like '%%1%'").arg(ui->txtSearch->text());
+    IDDatabase::getInstance().searchPatient(filter);
+}
+
+void PatianView::on_pushButton_3_clicked()//删除按钮
+{
+ IDDatabase::getInstance().deleteCurrentPatient();
+}
+void PatianView::on_pushButton_4_clicked()//修改按钮
+{
+}
