@@ -13,6 +13,20 @@ void IDDatabase::ininDatabase()
         qDebug() << "open database is ok";
 }
 
+bool IDDatabase::initPatientModel()
+{
+    patientTabModel = new QSqlTableModel(this, database);
+    patientTabModel->setTable("patient");
+    patientTabModel->setEditStrategy(
+        QSqlTableModel::OnManualSubmit);//数据保存方式, OnManualSubmit , OnRowChange
+    patientTabModel->setSort(patientTabModel->fieldIndex("name"), Qt::AscendingOrder); //F
+    if (!(patientTabModel->select()))//查询数据
+        return false;
+
+    thePatientSelection = new QItemSelectionModel(patientTabModel);
+    return true;
+}
+
 QString IDDatabase::userLogin(QString userName, QString password)
 {
     // return "loginok";

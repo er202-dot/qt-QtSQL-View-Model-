@@ -3,6 +3,8 @@
 
 #include <QObject>
 #include <QtSql/QSqlDatabase>
+#include <QSqlTableModel>
+#include <QItemSelectionModel>
 
 class IDDatabase : public QObject
 {
@@ -21,7 +23,11 @@ private:
     void operator=(IDDatabase const&)= delete;
     QSqlDatabase database;
     void ininDatabase();
-signals:
+
+public:
+    bool initPatientModel();
+    QSqlTableModel  *patientTabModel;//数据模型
+    QItemSelectionModel *thePatientSelection;//选择模型
 };
 
 #endif // IDDATABASE_H

@@ -2,6 +2,7 @@
 #define PATIENEDITVIEW_H
 
 #include <QWidget>
+#include <QDataWidgetMapper>
 
 namespace Ui {
 class PatienEditView;
@@ -17,6 +18,7 @@ public:
 
 private:
     Ui::PatienEditView *ui;
+    QDataWidgetMapper *dataMapper;//数据映射
 };
 
 #endif // PATIENEDITVIEW_H
