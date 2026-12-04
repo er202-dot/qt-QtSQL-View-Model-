@@ -1,5 +1,10 @@
 #include "iddatabase.h"
 #include <QSqlQuery>
+#include <QUuid>
+#include <QSqlRecord>
+#include <QDateTime>
+
+
 
 void IDDatabase::ininDatabase()
 {
@@ -29,10 +34,13 @@ bool IDDatabase::initPatientModel()
 
 int IDDatabase::addNewPatient()
 {
-    patientTabModel->insertRow(patientTabModel->rowCount(),
-                               QModelIndex());//在末尾添加一个记录
-    QModelIndex curIndex = patientTabModel->index(patientTabModel->rowCount() - 1,
-                                1);//创建最后一行的ModelIndex
+    patientTabModel->insertRow(patientTabModel->rowCount(), QModelIndex());//在末尾添加一个记录
+    QModelIndex curIndex = patientTabModel->index(patientTabModel->rowCount() - 1,1);//创建最后一行的ModelIndex
+    int curRecNo=curIndex.row();
+    QSqlRecord curRec=patientTabModel->record(curRecNo);//获取当前记录
+    curRec.setValue("CREATEDTIMESTAMP", QDateTime:: currentDateTime().toString("yyyy-MM-dd"));
+    curRec.setValue("ID", QUuid::createUuid().toString(QUuid::WithoutBraces));
+    patientTabModel->setRecord(curRecNo, curRec);
     return curIndex.row();
 }
 
