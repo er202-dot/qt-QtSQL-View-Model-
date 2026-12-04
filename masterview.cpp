@@ -54,11 +54,13 @@ void MasterView::goDepartmentView()
     pushWidgetToStackView(departmentView);
 }
 
-void MasterView::goPatientEditView()
+void MasterView::goPatientEditView(int rowNo)
 {
     qDebug()<< "goPatientEditView";
-    patientEditView = new PatienEditView(this);
+    patientEditView = new PatienEditView(this,rowNo);
     pushWidgetToStackView(patientEditView);
+
+    connect(patientEditView,SIGNAL(goPreviousView()),this,SLOT(goPreviousView()));
 }
 
 void MasterView::goPaitentView()
@@ -67,7 +69,7 @@ void MasterView::goPaitentView()
     patianView = new PatianView(this);
     pushWidgetToStackView(patianView);
 
-    connect(patianView,SIGNAL(goPatientEditView()),this,SLOT(goPatientEditView()));
+    connect(patianView,SIGNAL(goPatientEditView(int)),this,SLOT(goPatientEditView(int)));
 }
 
 void MasterView::goPreviousView()

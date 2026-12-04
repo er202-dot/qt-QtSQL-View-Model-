@@ -25,7 +25,7 @@ private slots:
     void on_pushButton_3_clicked();
 
 signals:
-    void goPatientEditView();
+    void goPatientEditView(int idx);
 private:
     Ui::PatianView *ui;
 };

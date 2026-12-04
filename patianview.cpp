@@ -27,7 +27,8 @@ PatianView::~PatianView()
 //患者添加按钮
 void PatianView::on_pushButton_2_clicked()
 {
-    emit goPatientEditView();
+    int currow = IDDatabase::getInstance().addNewPatient();
+    emit goPatientEditView(currow);
 }
 
 
@@ -43,4 +44,7 @@ void PatianView::on_pushButton_3_clicked()//删除按钮
 }
 void PatianView::on_pushButton_4_clicked()//修改按钮
 {
+    QModelIndex curIndex =
+        IDDatabase::getInstance().thePatientSelection->currentIndex();//获取当前选择单元格的模型索引
+        emit goPatientEditView(curIndex.row());
 }
